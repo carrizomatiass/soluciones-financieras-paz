@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--brand-bg);
+  --color-surface: var(--brand-surface);
+  --color-surface-alt: var(--brand-surface-alt);
+  --color-border-subtle: var(--brand-border);
+  --color-accent: var(--brand-accent);
+  --color-accent-foreground: var(--brand-accent-foreground);
+  --color-accent-blue: var(--brand-accent-blue);
+  --color-foreground: var(--brand-foreground);
+  --color-muted-foreground: var(--brand-muted-foreground);
+  --font-display: var(--font-anton);
+  --font-sans: var(--font-archivo);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Franjas diagonales rojo/azul (paleta del club) como separador de secciones */
+.hazard-divider {
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-accent),
+    var(--color-accent) 14px,
+    var(--color-accent-blue) 14px,
+    var(--color-accent-blue) 28px
+  );
+}
