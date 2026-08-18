@@ -64,6 +64,14 @@ Abrí [http://localhost:3000](http://localhost:3000).
   poder armar después un ranking de las dudas más frecuentes. Accesible (`Esc` cierra, foco
   automático al abrir, `aria-label` en los botones) y responsive (casi todo el ancho en mobile,
   360px fijo en desktop).
+- **Preview de link (Open Graph / WhatsApp)** — `metadataBase`, `openGraph` y `twitter` en
+  [`layout.tsx`](./src/app/layout.tsx), más una imagen de preview 1200×630 generada con
+  `next/og` ([`src/lib/og-image.tsx`](./src/lib/og-image.tsx), expuesta vía las convenciones de
+  archivo `opengraph-image.tsx` / `twitter-image.tsx`) con la tipografía, colores y franja del
+  sitio. Se arma sola a partir de `siteConfig`, así que cambiar marca/tagline/colores actualiza
+  la preview sin tocar el generador. La URL pública sale de `siteConfig.brand.url`
+  (`NEXT_PUBLIC_SITE_URL`) — **importante**: si el sitio pasa a un dominio propio hay que
+  actualizar esa variable, si no la preview seguirá apuntando a la URL de Vercel.
 
 ## Rebranding
 

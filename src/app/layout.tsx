@@ -17,12 +17,28 @@ const archivo = Archivo({
   subsets: ["latin"],
 });
 
+const defaultTitle = `${siteConfig.brand.name} — ${siteConfig.brand.tagline}`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.brand.url),
   title: {
-    default: `${siteConfig.brand.name} — ${siteConfig.brand.tagline}`,
+    default: defaultTitle,
     template: `%s — ${siteConfig.brand.name}`,
   },
   description: siteConfig.brand.tagline,
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    url: siteConfig.brand.url,
+    siteName: siteConfig.brand.name,
+    title: defaultTitle,
+    description: siteConfig.brand.tagline,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: siteConfig.brand.tagline,
+  },
 };
 
 const brandStyle = {
